@@ -1,66 +1,297 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# COACHTECH お問い合わせフォーム
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 概要
 
-## About Laravel
+Laravelを使用して作成したお問い合わせフォームです。
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+お問い合わせ内容の入力、確認、登録を行うことができます。
+また、ユーザー認証機能を備えており、認証済みユーザーは管理画面からお問い合わせ情報の検索、詳細確認、削除、タグ管理を行うことができます。
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 主な機能
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- お問い合わせフォーム
+- 入力内容確認
+- お問い合わせ登録
+- ユーザー登録
+- ログイン・ログアウト
+- 管理画面
+- お問い合わせ検索
+- 7件ごとのページネーション
+- お問い合わせ詳細表示
+- お問い合わせ削除
+- タグの登録・編集・更新・削除
 
-## Learning Laravel
+## ER図
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+```mermaid
+erDiagram
+    USERS {
+        bigint id PK
+        varchar name
+        varchar email UK
+        timestamp email_verified_at
+        varchar password
+        varchar remember_token
+        timestamp created_at
+        timestamp updated_at
+    }
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+    CATEGORIES {
+        bigint id PK
+        varchar content
+        timestamp created_at
+        timestamp updated_at
+    }
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+    CONTACTS {
+        bigint id PK
+        bigint category_id FK
+        varchar first_name
+        varchar last_name
+        tinyint gender
+        varchar email
+        varchar tel
+        varchar address
+        varchar building
+        varchar detail
+        timestamp created_at
+        timestamp updated_at
+    }
 
-## Laravel Sponsors
+    TAGS {
+        bigint id PK
+        varchar name UK
+        timestamp created_at
+        timestamp updated_at
+    }
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+    CONTACT_TAG {
+        bigint id PK
+        bigint contact_id FK
+        bigint tag_id FK
+        timestamp created_at
+        timestamp updated_at
+    }
 
-### Premium Partners
+    CATEGORIES ||--o{ CONTACTS : "has"
+    CONTACTS ||--o{ CONTACT_TAG : "has"
+    TAGS ||--o{ CONTACT_TAG : "has"
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+※ `contact_tag` テーブルは、`contact_id` と `tag_id` の組み合わせに UNIQUE 制約を設定しています。
 
-## Contributing
+## 使用技術
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- PHP 8.2
+- Laravel 10.x
+- MySQL 8.0
+- Nginx
+- Vite
+- Tailwind CSS ^3.4.0
+- Docker
+- Laravel Sail
+- phpMyAdmin
+- Laravel Fortify
 
-## Code of Conduct
+※ 現在の開発環境ではSailによりPHP 8.5 / MySQL 8.4が使用されています。要件指定との差異について確認中です。
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 環境構築
 
-## Security Vulnerabilities
+### 1. Laravelプロジェクトの作成
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+docker run --rm \
+    -u "$(id -u):$(id -g)" \
+    -v "$(pwd):/var/www/html" \
+    -w /var/www/html \
+    -e COMPOSER_CACHE_DIR=/tmp/composer_cache \
+    laravelsail/php82-composer:latest \
+    composer create-project laravel/laravel:^10.0 contact-form-app
+```
 
-## License
+### 2. Laravel Sailのインストール
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+cd contact-form-app
+```
+
+```bash
+docker run --rm \
+    -u "$(id -u):$(id -g)" \
+    -v "$(pwd):/var/www/html" \
+    -w /var/www/html \
+    -e COMPOSER_CACHE_DIR=/tmp/composer_cache \
+    laravelsail/php82-composer:latest \
+    composer require laravel/sail --dev
+```
+
+```bash
+docker run --rm \
+    -u "$(id -u):$(id -g)" \
+    -v "$(pwd):/var/www/html" \
+    -w /var/www/html \
+    -e COMPOSER_CACHE_DIR=/tmp/composer_cache \
+    laravelsail/php82-composer:latest \
+    php artisan sail:install --with=mysql
+```
+
+### 3. .env ファイルの設定
+
+`.env` のデータベース接続情報を以下のように設定します。
+
+```text
+DB_CONNECTION=mysql
+DB_HOST=mysql
+DB_PORT=3306
+DB_DATABASE=laravel
+DB_USERNAME=sail
+DB_PASSWORD=password
+```
+
+### 4. フロントエンドのセットアップ
+
+Sailコンテナを起動した状態で実行します。
+
+```bash
+sail npm install
+```
+
+```bash
+sail npm install -D tailwindcss@^3.4.0 postcss autoprefixer
+```
+
+```bash
+sail npm install alpinejs
+```
+
+```bash
+sail npx tailwindcss init -p
+```
+
+`tailwind.config.js` を以下のように設定します。
+
+```js
+/** @type {import("tailwindcss").Config} */
+export default {
+  content: [
+    "./resources/**/*.blade.php",
+    "./resources/**/*.js",
+    "./resources/**/*.vue",
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+```
+
+提供リポジトリをクローンします。
+
+```bash
+git clone https://github.com/coachtech-prepared-file/Preparedblade-ConfirmationTest-ContactForm.git
+```
+
+プロジェクトの `resources` フォルダを、クローンしたリポジトリの `resources` フォルダと入れ替えます。
+
+Vite開発サーバーを起動します。
+
+```bash
+sail npm run dev
+```
+
+### 5. phpMyAdminの追加
+
+`compose.yaml` のmysqlサービスの後に以下を追加します。
+
+```yaml
+phpmyadmin:
+    image: 'phpmyadmin:latest'
+    ports:
+        - '${FORWARD_PHPMYADMIN_PORT:-8080}:80'
+    environment:
+        PMA_HOST: mysql
+        PMA_USER: '${DB_USERNAME}'
+        PMA_PASSWORD: '${DB_PASSWORD}'
+    networks:
+        - sail
+    depends_on:
+        - mysql
+```
+
+### 6. Sailの起動とエイリアス設定
+
+```bash
+./vendor/bin/sail up -d
+```
+
+zshの場合：
+
+```bash
+echo "alias sail='[ -f sail ] && bash sail || bash vendor/bin/sail'" >> ~/.zshrc
+```
+
+bashの場合：
+
+```bash
+echo "alias sail='[ -f sail ] && bash sail || bash vendor/bin/sail'" >> ~/.bashrc
+```
+
+設定を反映します。
+
+```bash
+exec $SHELL
+```
+
+### 7. アプリケーションキーの生成
+
+```bash
+sail artisan key:generate
+```
+
+### 8. データベースのマイグレーションと初期データ投入
+
+```bash
+sail artisan migrate --seed
+```
+
+既存のデータベースをリセットする場合：
+
+```bash
+sail artisan migrate:fresh --seed
+```
+
+## 開発環境URL
+
+- お問い合わせフォーム：`http://localhost`
+- ユーザー登録：`http://localhost/register`
+- ログイン：`http://localhost/login`
+- 管理画面：`http://localhost/admin`
+- phpMyAdmin：`http://localhost:8080`
+
+## APIエンドポイント一覧
+
+APIは応用要件のため、現時点では未実装です。
+
+## テスト
+
+全テスト：
+
+```bash
+sail artisan test
+```
+
+テストカバレッジ：
+
+```bash
+sail artisan test --coverage
+```
+
+コードスタイル：
+
+```bash
+sail bin pint --test
+```
+
+## 作成者
+
+小野寺
