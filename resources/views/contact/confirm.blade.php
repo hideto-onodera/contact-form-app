@@ -4,7 +4,7 @@
             <h1 class="text-2xl font-serif text-[#6b5744] text-center mb-10">Confirm</h1>
 
             <!-- 確認画面 -->
-            <form action="/contacts" method="post">
+            <form id="contact-form" action="/contacts" method="post">
                 @csrf
 
                 <!-- お名前 -->
@@ -108,7 +108,7 @@
                     </div>
                 </div>
 
-                <!-- hidden fields -->
+                <!-- 送信用 hidden fields -->
                 <input type="hidden" name="first_name" value="{{ $validated['first_name'] }}">
                 <input type="hidden" name="last_name" value="{{ $validated['last_name'] }}">
                 <input type="hidden" name="gender" value="{{ $validated['gender'] }}">
@@ -123,19 +123,41 @@
                     @endforeach
                 @endif
                 <input type="hidden" name="detail" value="{{ $validated['detail'] }}">
+            </form>
 
-                <!-- ボタン -->
-                <div class="flex justify-center gap-4 mt-10">
+            <!-- ボタン -->
+            <div class="flex justify-center gap-4 mt-10">
+                <button type="submit" form="contact-form"
+                    class="px-16 py-3 bg-[#7d7470] hover:bg-[#6b5f57] border border-transparent rounded font-medium text-white transition">
+                    送信
+                </button>
+
+                <!-- 修正用フォーム -->
+                <form action="/" method="get">
+                    <input type="hidden" name="first_name" value="{{ $validated['first_name'] }}">
+                    <input type="hidden" name="last_name" value="{{ $validated['last_name'] }}">
+                    <input type="hidden" name="gender" value="{{ $validated['gender'] }}">
+                    <input type="hidden" name="email" value="{{ $validated['email'] }}">
+                    <input type="hidden" name="tel" value="{{ $validated['tel'] }}">
+                    <input type="hidden" name="tel1" value="{{ request('tel1') }}">
+                    <input type="hidden" name="tel2" value="{{ request('tel2') }}">
+                    <input type="hidden" name="tel3" value="{{ request('tel3') }}">
+                    <input type="hidden" name="address" value="{{ $validated['address'] }}">
+                    <input type="hidden" name="building" value="{{ $validated['building'] ?? '' }}">
+                    <input type="hidden" name="category_id" value="{{ $validated['category_id'] }}">
+                    @if (!empty($validated['tag_ids']))
+                        @foreach ($validated['tag_ids'] as $tagId)
+                            <input type="hidden" name="tag_ids[]" value="{{ $tagId }}">
+                        @endforeach
+                    @endif
+                    <input type="hidden" name="detail" value="{{ $validated['detail'] }}">
+
                     <button type="submit"
-                        class="px-16 py-3 bg-[#7d7470] hover:bg-[#6b5f57] border border-transparent rounded font-medium text-white transition">
-                        送信
-                    </button>
-                    <button type="button" onclick="history.back()"
                         class="px-8 py-3 text-[#6b5744] transition">
                         修正
                     </button>
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
     </div>
 </x-guest-layout>
