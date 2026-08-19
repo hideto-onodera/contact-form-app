@@ -20,6 +20,8 @@ Laravelを使用して作成したお問い合わせフォームです。
 - お問い合わせ詳細表示
 - お問い合わせ削除
 - タグの登録・編集・更新・削除
+- CSVエクスポート
+- 公開API
 
 ## ER図
 
@@ -270,7 +272,17 @@ sail artisan migrate:fresh --seed
 
 ## APIエンドポイント一覧
 
-APIは応用要件のため、現時点では未実装です。
+公開APIは認証不要で利用できます。
+
+| メソッド | エンドポイント | 概要 |
+| --- | --- | --- |
+| GET | `/api/v1/contacts` | お問い合わせ一覧取得・検索・ページネーション |
+| GET | `/api/v1/contacts/{contact}` | お問い合わせ詳細取得 |
+| POST | `/api/v1/contacts` | お問い合わせ新規登録 |
+| PUT | `/api/v1/contacts/{contact}` | お問い合わせ更新 |
+| DELETE | `/api/v1/contacts/{contact}` | お問い合わせ削除 |
+
+一覧取得では、`keyword`、`gender`、`category_id`、`date` による絞り込みと、`page`、`per_page` によるページネーションを利用できます。
 
 ## テスト
 
