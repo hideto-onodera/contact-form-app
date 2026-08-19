@@ -95,7 +95,7 @@ erDiagram
 - phpMyAdmin
 - Laravel Fortify
 
-※ 現在の開発環境ではSailによりPHP 8.5 / MySQL 8.4が使用されています。要件指定との差異について確認中です。
+※ 現在の開発環境では、Laravel SailによりPHP 8.5 / MySQL 8.4が使用されています。
 
 ## 環境構築
 
