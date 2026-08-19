@@ -25,60 +25,7 @@ Laravelを使用して作成したお問い合わせフォームです。
 
 ## ER図
 
-```mermaid
-erDiagram
-    USERS {
-        bigint id PK
-        varchar name
-        varchar email UK
-        timestamp email_verified_at
-        varchar password
-        varchar remember_token
-        timestamp created_at
-        timestamp updated_at
-    }
-
-    CATEGORIES {
-        bigint id PK
-        varchar content
-        timestamp created_at
-        timestamp updated_at
-    }
-
-    CONTACTS {
-        bigint id PK
-        bigint category_id FK
-        varchar first_name
-        varchar last_name
-        tinyint gender
-        varchar email
-        varchar tel
-        varchar address
-        varchar building
-        varchar detail
-        timestamp created_at
-        timestamp updated_at
-    }
-
-    TAGS {
-        bigint id PK
-        varchar name UK
-        timestamp created_at
-        timestamp updated_at
-    }
-
-    CONTACT_TAG {
-        bigint id PK
-        bigint contact_id FK
-        bigint tag_id FK
-        timestamp created_at
-        timestamp updated_at
-    }
-
-    CATEGORIES ||--o{ CONTACTS : "has"
-    CONTACTS ||--o{ CONTACT_TAG : "has"
-    TAGS ||--o{ CONTACT_TAG : "has"
-```
+![ER図](public/images/er-diagram.png)
 
 ※ `contact_tag` テーブルは、`contact_id` と `tag_id` の組み合わせに UNIQUE 制約を設定しています。
 
